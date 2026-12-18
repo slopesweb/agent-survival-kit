@@ -1,3 +1,4 @@
+import json
 import subprocess
 import sys
 import tempfile
@@ -93,3 +94,72 @@ class Worktree(unittest.TestCase):
         self.save()
         self.cli("checkpoint", "--next", "Review")
         self.assertIn("Review", self.cli("handoff"))
+
+    def test_upgrade(self):
+        self.save()
+        old = json.loads(self.record.read_text())
+        old.pop("decisions")
+        old["version"] = 1
+        self.record.write_text(json.dumps(old))
+        self.cli("recover")
+        self.cli("checkpoint", "--next", "Second")
+        key = self.cli("history").splitlines()[1].split()[1]
+        self.assertIn("Run tests", self.cli("recover", "--id", key))
+        self.assertIn("Second", self.cli("recover"))
+
+    def test_decision(self):
+        self.cli("checkpoint", "--next", "Test", "--decision", "Keep SQLite")
+        for agent, rule in [("codex", "AGENTS.md"), ("claude", "CLAUDE.md")]:
+            doc = self.cli("handoff", "--agent", agent)
+            self.assertIn(rule, doc)
+            self.assertIn("Keep SQLite", doc)
+
+    def test_clone(self):
+        self.save()
+        with tempfile.TemporaryDirectory() as tmp:
+            packet = Path(tmp) / "portable.json"
+            packet.write_text(self.cli("export"))
+            clone = Path(tmp) / "copy"
+            self.git("clone", "-q", str(self.root), str(clone))
+            cmd = [sys.executable, CLI, "recover", "--from-file", packet]
+            self.assertIn(b"MATCH", subprocess.check_output(cmd, cwd=clone))
+            (clone / "sample.txt").write_text("changed")
+            self.assertEqual(subprocess.run(cmd, cwd=clone, capture_output=True).returncode, 2)
+            self.assertFalse((clone / ".git/agent-survival").exists())
+
+    def test_secret(self):
+        self.save()
+        before = self.record.read_bytes()
+        self.cli("checkpoint", "--next", "Test", "--decision", "password=example", code=1)
+        self.assertEqual(self.record.read_bytes(), before)
+
+    def test_untrusted_packet(self):
+        self.save()
+        data = json.loads(self.record.read_text())
+        data["next"] = "token=example"
+        self.record.write_text(json.dumps(data))
+        self.cli("export", code=1)
+
+    def test_doctor_instructions(self):
+        (self.root / "AGENTS.md").write_text("- Test\n- Test\napi_key=example")
+        out = self.cli("doctor", "--instructions", code=2)
+        self.assertIn("findings: 2", out)
+        self.assertNotIn("example", out)
+
+    def test_dashboard(self):
+        self.cli("checkpoint", "--next", "<script>alert(1)</script>")
+        page = self.cli("dashboard")
+        self.assertNotIn("<script>", page)
+        self.assertIn("&lt;script&gt;", page)
+        self.file.write_text("changed")
+        self.assertIn("DRIFT", self.cli("dashboard", code=2))
+
+    def test_path_escape(self):
+        self.save()
+        self.cli("recover", "--id", "../latest", code=1)
+
+    def test_corrupt_record_preserved(self):
+        self.save()
+        self.record.write_text("broken")
+        self.cli("checkpoint", "--next", "Check", code=1)
+        self.assertEqual(self.record.read_text(), "broken")

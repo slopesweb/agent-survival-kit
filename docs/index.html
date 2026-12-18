@@ -13,7 +13,7 @@
 <body>
 <nav><strong><img src="logo.svg" width="42" alt="">Agent Survival Kit</strong><a href="https://github.com/slopesweb/agent-survival-kit">GitHub ↗</a></nav>
 <main>
-<div><small>EXTUTIL &nbsp; / &nbsp; CLI v0.1.0</small>
+<div><small>EXTUTIL &nbsp; / &nbsp; CLI v0.2.0</small>
 <h1>Session ended.<br><em>What changed?</em></h1>
 <p>Give your next coding agent a reliable starting point. Compare the files on disk with your last Git checkpoint before you pick up the task.</p>
 <div class="buttons"><a class="cta" href="#start">Get started ↓</a><a href="https://github.com/slopesweb/agent-survival-kit/blob/main/GUIDE.md">Read the guide</a></div>
@@ -37,9 +37,11 @@ $ python3 survival.py recover
 cd agent-survival-kit
 python3 survival.py checkpoint --next "Run tests"
 python3 survival.py recover</pre>
-<p>Requires Python 3.10+ and Git. Each checkpoint replaces the previous local record. Keep a separate backup of your files and leave secrets out of your notes.</p>
+<p>Requires Python 3.10+ and Git. Previous checkpoints stay in local history. Keep a separate backup of your files and leave secrets out of your notes.</p>
 <a href="https://github.com/slopesweb/agent-survival-kit/blob/main/README.pt-BR.md">Guia em português ↗</a></section>
-<footer>© 2026 EXTUTIL <a href="mailto:slopesweb@gmail.com">slopesweb@gmail.com</a><a href="https://wa.me/5577999448117">WhatsApp +55 77 99944-8117</a><a href="https://github.com/slopesweb/agent-survival-kit/security/policy">Security</a></footer>
+<section><small>02 &nbsp; / &nbsp; NEW IN 0.2.0</small><h2>Continue in another clone</h2><p>Export your checkpoint, transfer it privately and compare it on another machine. Send your code separately through Git. Review notes before sharing.</p><pre>python3 survival.py export &gt; ../checkpoint.json
+python3 survival.py recover --from-file ../checkpoint.json</pre><p><a href="https://github.com/slopesweb/agent-survival-kit/blob/main/GUIDE.md">Explore history, agent handoffs and the offline dashboard →</a></p></section>
+<footer>© 2026 <a href="https://extutil.com/">EXTUTIL</a> <a href="mailto:slopesweb@gmail.com">slopesweb@gmail.com</a><a href="https://wa.me/5577999448117">WhatsApp +55 77 99944-8117</a><a href="https://github.com/slopesweb/agent-survival-kit/security/policy">Security</a></footer>
 <script>
 const buttons=document.querySelectorAll('button'), result=document.querySelector('output');
 buttons.forEach((button,i)=>button.onclick=()=>{

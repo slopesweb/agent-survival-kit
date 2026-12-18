@@ -7,7 +7,7 @@ Your AI session ends in the middle of a fix. A teammate edits the same file. Git
 
 Agent Survival Kit compares a local checkpoint with the current branch, commit, staging area and changed files. It prints **MATCH** or **DRIFT** and a handoff you can review before sharing with any coding assistant.
 
-**v0.1.0 · Python 3.10+ · Git · Standard library only · No accounts or API keys**
+**v0.2.0 · Python 3.10+ · Git · Standard library only · No accounts or API keys**
 
 ## Try it in a disposable clone
 
@@ -39,7 +39,16 @@ python3 "$KIT" recover
 python3 "$KIT" handoff
 ```
 
-**A checkpoint is metadata, not a backup.** It replaces the previous local record. Commit or back up your code separately. No files are restored, staged, committed or pushed by the CLI. Keep secrets out of the next step and review the output before pasting it anywhere.
+**A checkpoint is metadata, not a backup.** Earlier records stay in local history. Commit or back up your code separately. No files are restored, staged, committed or pushed by the CLI. Keep secrets out of the next step and review the output before pasting it anywhere.
+
+## New in 0.2
+
+- Compare an older checkpoint with `history` and `recover --id ID`.
+- Carry decisions between clones with `export` and `recover --from-file PATH`.
+- Create reviewed Markdown for Codex or Claude Code with `handoff --agent codex` or `handoff --agent claude`.
+- Render an offline report with `dashboard` and check local rules with `doctor --instructions`.
+
+[Follow the portable workflow](GUIDE.md#portable-workflow-in-020). Exports contain plaintext. Secret checks are heuristic.
 
 ## How it works
 
@@ -50,8 +59,8 @@ python3 "$KIT" handoff
 | Working tree | Git status plus SHA-256 over changed and untracked regular files and link targets |
 | Next step | Your short instruction, stored locally in plain text |
 
-Read the [field guide](GUIDE.md) for boundaries, exit codes and recovery steps. Run the [test suite](CONTRIBUTING.md) or [report a bug](https://github.com/slopesweb/agent-survival-kit/issues). Planned work includes multiple checkpoints, structured output and optional test evidence.
+Read the [field guide](GUIDE.md) for boundaries, exit codes and recovery steps. Run the [test suite](CONTRIBUTING.md) or [report a bug](https://github.com/slopesweb/agent-survival-kit/issues). See [release notes](CHANGELOG.md) for compatibility and limits.
 
 ## EXTUTIL
 
-[slopesweb@gmail.com](mailto:slopesweb@gmail.com) · [WhatsApp +55 77 99944-8117](https://wa.me/5577999448117) · [GitHub](https://github.com/slopesweb)
+[extutil.com](https://extutil.com/) · [slopesweb@gmail.com](mailto:slopesweb@gmail.com) · [WhatsApp +55 77 99944-8117](https://wa.me/5577999448117) · [GitHub](https://github.com/slopesweb)
