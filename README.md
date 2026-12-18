@@ -7,15 +7,27 @@ Your AI session ends in the middle of a fix. A teammate edits the same file. Git
 
 Agent Survival Kit compares a local checkpoint with the current branch, commit, staging area and changed files. It prints **MATCH** or **DRIFT** and a handoff you can review before sharing with any coding assistant.
 
-**v0.5.0 · Python 3.10+ · Git · Offline core · Optional encrypted vault**
+## Portable Desktop · v0.6.0
 
-## Agent Survival Desktop
+[Windows x64](https://github.com/slopesweb/agent-survival-kit/releases/download/v0.6.0/Agent-Survival-Kit-0.6.0-Windows-x86_64.zip) · [Linux x64](https://github.com/slopesweb/agent-survival-kit/releases/download/v0.6.0/Agent-Survival-Kit-0.6.0-Linux-x86_64.tar.gz) · [macOS Apple Silicon](https://github.com/slopesweb/agent-survival-kit/releases/download/v0.6.0/Agent-Survival-Kit-0.6.0-macOS-arm64.zip)
 
-[Try a simulated recovery](https://slopesweb.github.io/agent-survival-kit/desktop.html) · [Download the source installers](https://github.com/slopesweb/agent-survival-kit/releases/tag/v0.5.0) · [Desktop guide](DESKTOP.md)
+Extract the entire archive and open AgentSurvival. **Git is required. Python is included.** These builds have no publisher signature or Apple notarization. Check [SHA-256](https://github.com/slopesweb/agent-survival-kit/releases/download/v0.6.0/SHA256SUMS.txt) and the [platform requirements](DESKTOP.md) before launch.
 
-Open a trusted Git worktree. Review manual and automatic checkpoints in Time Machine. Enable Auto Vault for selected changed files, then use the recovery wizard to compare an encrypted backup with your worktree and extract a separate copy. Hide to a system tray where supported.
+[Try a simulated recovery](https://slopesweb.github.io/agent-survival-kit/desktop.html) · [Release notes](https://github.com/slopesweb/agent-survival-kit/releases/tag/v0.6.0) · [Launch kit](launch/README.md)
 
-From a trusted clone with Git and Python 3.12 available, run `python install.py`. The installer creates an isolated environment in your home directory. Desktop uses Qt and cryptography. The CLI remains available separately.
+### Find the edit that changed the plan
+
+Open a trusted Git worktree. Capture a checkpoint, then refresh after the next edit. Select a timeline entry to see whether the checkout still matches the saved state.
+
+![Time Machine flags drift on the invoice branch](docs/images/timeline.png)
+
+### Recover just the file you need
+
+Enable Auto Vault for selected changed files. After a successful save, compare your current file with the encrypted copy and extract to a fresh folder. Both screenshots show the packaged app with a synthetic project.
+
+![Recovery compares integer truncation with saved decimal rounding](docs/images/recovery.png)
+
+Prefer source? With Git and Python 3.12 available, run `python install.py` from a trusted clone. The separate CLI supports Python 3.10+.
 
 **Checkpoints hold metadata. Auto Vault saves file contents only after you enable it for specific paths.** The 30-second poll may miss edits. Retain independent backups.
 

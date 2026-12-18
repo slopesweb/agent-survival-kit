@@ -96,6 +96,8 @@ class Recovery(QDialog):
         self.resize(890, 550)
         self.files = files
         layout = QVBoxLayout(self)
+        layout.setSpacing(18)
+        layout.setContentsMargins(22, 22, 22, 22)
         layout.addWidget(label("01   Select files     /     02   Compare     /     03   Extract a copy", "brand"))
         layout.addWidget(label("Archive commit " + head + " · Current files remain untouched."))
         split = QSplitter()
@@ -107,7 +109,7 @@ class Recovery(QDialog):
         split.addWidget(self.list)
         split.addWidget(self.preview)
         split.setSizes([260, 600])
-        layout.addWidget(split)
+        layout.addWidget(split, 1)
         self.info = label("")
         layout.addWidget(self.info)
         button(layout, "Extract selected files to a new folder…", self.restore, True)

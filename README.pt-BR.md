@@ -37,10 +37,18 @@ O backup criptografado é opcional e manual. Na raiz do projeto, use `agent-surv
 
 [Painel de projetos](https://slopesweb.github.io/agent-survival-kit/portfolio.html) · [Guia de transferência privada](GUIDE.md#optional-private-github-transfer)
 
-## Agent Survival Desktop 0.5.0
+## Agent Survival Desktop 0.6.0
 
-[Experimentar a recuperação](https://slopesweb.github.io/agent-survival-kit/desktop.html) · [Instaladores](https://github.com/slopesweb/agent-survival-kit/releases/tag/v0.5.0)
+[Windows x64](https://github.com/slopesweb/agent-survival-kit/releases/download/v0.6.0/Agent-Survival-Kit-0.6.0-Windows-x86_64.zip) · [Linux x64](https://github.com/slopesweb/agent-survival-kit/releases/download/v0.6.0/Agent-Survival-Kit-0.6.0-Linux-x86_64.tar.gz) · [macOS Apple Silicon](https://github.com/slopesweb/agent-survival-kit/releases/download/v0.6.0/Agent-Survival-Kit-0.6.0-macOS-arm64.zip)
 
-Com Git e Python 3.12 instalados, execute `python install.py` no clone do kit. A instalação baixa as dependências em um ambiente isolado. Abra uma pasta Git confiável, escolha os arquivos alterados e ative o Auto Vault. A cada 30 segundos, o aplicativo verifica os caminhos autorizados. A senha precisa ser informada de novo após sair.
+Extraia a pasta completa e abra AgentSurvival. O Python já vem incluído. É preciso ter o Git instalado. Os pacotes não têm assinatura de editor nem notarização da Apple. Confira o [SHA-256](https://github.com/slopesweb/agent-survival-kit/releases/download/v0.6.0/SHA256SUMS.txt) e os [requisitos](DESKTOP.md).
+
+[Simular uma recuperação](https://slopesweb.github.io/agent-survival-kit/desktop.html) · [Notas da versão](https://github.com/slopesweb/agent-survival-kit/releases/tag/v0.6.0)
+
+![Histórico do aplicativo com divergência no projeto de exemplo](docs/images/timeline.png)
+
+Para instalar pelo código-fonte, com Git e Python 3.12 instalados, execute `python install.py` no clone do kit. A instalação baixa as dependências em um ambiente isolado. Abra uma pasta Git confiável, escolha os arquivos alterados e ative o Auto Vault. A cada 30 segundos, o aplicativo verifica os caminhos autorizados. A senha precisa ser informada de novo após sair.
 
 O assistente compara os arquivos e extrai cópias em uma pasta nova. O histórico de checkpoints contém metadados. A restauração de conteúdo exige um arquivo criptografado criado anteriormente.
+
+![Comparação do cálculo atual com a versão salva no cofre](docs/images/recovery.png)

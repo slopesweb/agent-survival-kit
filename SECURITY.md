@@ -23,3 +23,7 @@ Private sync exposes archive size, commit metadata, timing and the ciphertext di
 ## Desktop
 
 Choose trusted folders and repositories. Avoid sharing your screen while previewing backups. The comparison may display private source code. A folder outside the selected repository can still be synced by other software. Store archives in a private location, protect the passphrase separately and review disk consumption. Desktop does not silently enroll new paths, send vaults to GitHub or delete old archives. Anyone with access to the unlocked session or process memory may be able to access plaintext. Review installer scripts and Python dependencies before running them.
+
+## Portable releases
+
+Obtain builds from [GitHub Releases](https://github.com/slopesweb/agent-survival-kit/releases). Compare the full SHA-256 digest with the release manifest. A matching digest from the same source cannot prove publisher identity. Builds lack publisher signing and Apple notarization. Keep operating system protections enabled. Report packaging issues with the archive filename and digest. Omit repository paths, screenshots with private code, vault contents and credentials.

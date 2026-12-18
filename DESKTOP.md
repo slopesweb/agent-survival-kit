@@ -1,5 +1,21 @@
 # Agent Survival Desktop 0.6.0
 
+## Run the portable edition
+
+Install Git and check `git --version`. Download your [release archive](https://github.com/slopesweb/agent-survival-kit/releases/tag/v0.6.0) and SHA256SUMS.txt. Compare the full digest for your filename before extracting into a new folder. The checksums detect transfer errors. They do not authenticate the publisher. These packages have no publisher signature or Apple notarization. If your system blocks launch, follow local policy or review the source and build it yourself. Keep security protections enabled.
+
+| Platform | Check the archive in its download directory | Open inside the extracted AgentSurvival folder |
+| --- | --- | --- |
+| Windows x64 · PowerShell | `Get-FileHash .\Agent-Survival-Kit-0.6.0-Windows-x86_64.zip -Algorithm SHA256` | AgentSurvival.exe |
+| Linux x64 · Ubuntu 22.04 build | `sha256sum Agent-Survival-Kit-0.6.0-Linux-x86_64.tar.gz` | `./AgentSurvival` |
+| macOS · Apple Silicon | `shasum -a 256 Agent-Survival-Kit-0.6.0-macOS-arm64.zip` | AgentSurvival.app |
+
+Keep the folder intact. Use Extract All on Windows, Archive Utility on macOS or `tar -xzf Agent-Survival-Kit-0.6.0-Linux-x86_64.tar.gz` on Linux. Python, Qt and cryptography are bundled. See [third-party notices](THIRD_PARTY.md) and the Linux notes below. No Intel Mac package is provided.
+
+## Optional source installation
+
+From the repository root, run `python build_setup.py` to generate the source installer archives in dist. Alternatively use install.py directly.
+
 Install Git and 64-bit Python 3.12 with pip and venv. Extract the ZIP into a new folder. The installer downloads the open-source Qt and cryptography dependencies into an isolated environment. Use a standard user account. No administrator rights or API keys are required.
 
 | System | Install from extracted folder | Launch from your home directory |

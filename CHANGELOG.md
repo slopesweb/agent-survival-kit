@@ -1,5 +1,11 @@
 # Release notes
 
+## 0.6.0 — 2026-12-18
+
+- Bundle Python, Qt and cryptography for Windows x64, Linux x64 and macOS Apple Silicon. Git remains external.
+- Test extracted applications with a temporary repository, encrypted save, drift detection, diff and selective recovery.
+- Add actual desktop captures, download verification instructions and English launch material.
+
 ## 0.5.0 — 2026-12-18
 
 - Launch a Qt desktop for Windows, Linux or macOS using a per-user source installer.

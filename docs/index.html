@@ -8,16 +8,21 @@
 <link rel="icon" href="logo.svg">
 <style>
 *{box-sizing:border-box}body{background:#04111c;color:#f7f9fa;margin:auto;font:16px/1.6 system-ui,sans-serif;max-width:1220px;padding:0 5%}a{color:#43f5c7;text-underline-offset:5px}nav,footer,.bar,.buttons{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}nav{padding:24px 0;border-bottom:1px solid #25404c}strong{display:flex;align-items:center;gap:10px}nav a{color:white;text-decoration:none}main{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6%;padding:90px 0}h1{font-size:clamp(48px,5.9vw,84px);letter-spacing:-.065em;line-height:1.01;margin:24px 0}em{color:#35f1bc;font-style:normal}p,footer{color:#afc5d1}p{font-size:18px;max-width:46ch}small,.bar{font: bold 12px monospace;letter-spacing:1.4px;color:#8fb0bf}small:before{content:'■ ';color:#ff772e}article{min-width:0;border:1px solid #30505f;border-radius:18px;background:#091c29;box-shadow:0 28px 100px #13efaf0c;overflow:hidden}.bar{padding:20px;border-bottom:1px solid #30505f}.bar img{width:35px}.screen{padding:26px;background:radial-gradient(ellipse at top right,#12403f66,transparent 75%),#06141e}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.8 monospace;margin:0}output{display:block;margin:20px 0 0;color:#3af1bb;font: bold 16px/1.6 monospace;min-height:52px}.buttons{justify-content:flex-start;padding:20px 0}article .buttons{padding:20px;gap:10px}button,.cta{cursor:pointer;border-radius:8px;border:1px solid #416171;padding:12px 16px;background:#122b3a;color:white;font:600 14px system-ui;text-decoration:none}.cta,button[aria-pressed=true]{background:#37f1bd;color:#04111c;border-color:transparent}button:hover,.cta:hover{filter:brightness(1.15)}section,footer{border-top:1px solid #25404c;padding:30px 0}section pre{padding:22px;background:#091c29;border-radius:12px;color:#c7e5e9}section p{max-width:80ch;font-size:16px}footer{font-size:14px;padding-bottom:60px}@media(max-width:860px){main{display:block;padding:44px 0}article{margin-top:32px}nav{font-size:14px}pre{font-size:13px}.screen{padding:18px}}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:24px 0}.shots figure{margin:0;min-width:0}.shots img{width:100%;display:block;border:1px solid #315463;border-radius:12px}.shots a:hover img{border-color:#37f1bd}.shots figcaption{font-size:14px;color:#bfd5df;margin-top:10px}.portable{padding:10px 0}.portable a{background:#113040;color:#65ffdb;border:1px solid #285560}.portable a:hover{border-color:#37f1bd}@media(max-width:780px){.shots{grid-template-columns:1fr}.portable a{width:100%;text-align:center}}
 </style>
+<meta property="og:title" content="Agent Survival Kit · Portable Desktop">
+<meta property="og:description" content="Review what changed in Git and recover selected edits from encrypted local copies.">
+<meta property="og:image" content="https://slopesweb.github.io/agent-survival-kit/images/timeline.png">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
 <nav><strong><img src="logo.svg" width="42" alt="">Agent Survival Kit</strong><a href="https://github.com/slopesweb/agent-survival-kit">GitHub ↗</a></nav>
 <main>
-<div><small>EXTUTIL &nbsp; / &nbsp; DESKTOP v0.5.0</small>
+<div><small>EXTUTIL &nbsp; / &nbsp; DESKTOP v0.6.0</small>
 <h1>Session ended.<br><em>What changed?</em></h1>
 <p>Review your Git timeline, back up selected edits automatically and recover a copy without replacing your original files.</p>
-<div class="buttons"><a class="cta" href="desktop.html">Try file recovery ↗</a><a href="#desktop">Install Desktop ↓</a><a href="https://github.com/slopesweb/agent-survival-kit/blob/main/GUIDE.md">Read the guide</a></div>
-<small>OFFLINE &nbsp; / &nbsp; PYTHON + GIT &nbsp; / &nbsp; MIT</small></div>
+<div class="buttons"><a class="cta" href="desktop.html">Try file recovery ↗</a><a href="#desktop">Download Desktop ↓</a><a href="https://github.com/slopesweb/agent-survival-kit/blob/main/GUIDE.md">Read the guide</a></div>
+<small>OFFLINE &nbsp; / &nbsp; GIT REQUIRED &nbsp; / &nbsp; MIT</small></div>
 <article aria-label="Checkpoint simulation">
 <div class="bar">INTERACTIVE DEMO · SIMULATED <img src="logo.svg" alt=""></div>
 <div class="screen"><pre>$ python3 survival.py checkpoint \
@@ -32,11 +37,17 @@ $ python3 survival.py recover
 <div class="buttons"><button aria-pressed="true">Original</button><button aria-pressed="false">Edit file</button><button aria-pressed="false">Switch branch</button></div>
 </article>
 </main>
-<section id="desktop"><small>DESKTOP &nbsp; / &nbsp; NEW IN 0.5</small>
+<section id="desktop"><small>DESKTOP &nbsp; / &nbsp; PORTABLE 0.6</small>
 <h2>From an interrupted edit to a recovered copy</h2>
 <p>Open a trusted repository, select changed files and enable Auto Vault. While the app runs, it checks every 30 seconds. Compare a saved copy with the current file before extracting into a fresh folder.</p>
-<div class="buttons"><a class="cta" href="https://github.com/slopesweb/agent-survival-kit/releases/tag/v0.5.0">Get the installers ↗</a><a href="https://github.com/slopesweb/agent-survival-kit/blob/main/DESKTOP.md">Setup guide</a></div>
-<p>Windows, Linux and macOS · Source installers require Python, Git and an internet connection for setup. Desktop runs locally. System tray availability depends on your environment.</p></section>
+<div class="buttons portable"><a class="cta" href="https://github.com/slopesweb/agent-survival-kit/releases/download/v0.6.0/Agent-Survival-Kit-0.6.0-Windows-x86_64.zip">Windows x64 · ZIP ↓</a><a class="cta" href="https://github.com/slopesweb/agent-survival-kit/releases/download/v0.6.0/Agent-Survival-Kit-0.6.0-Linux-x86_64.tar.gz">Linux x64 · TAR.GZ ↓</a><a class="cta" href="https://github.com/slopesweb/agent-survival-kit/releases/download/v0.6.0/Agent-Survival-Kit-0.6.0-macOS-arm64.zip">macOS Apple Silicon · ZIP ↓</a></div>
+<p>Extract the entire folder. Python is included. Git is required. Linux needs Qt system libraries. These builds lack publisher signing and Apple notarization.</p>
+<a href="https://github.com/slopesweb/agent-survival-kit/releases/download/v0.6.0/SHA256SUMS.txt">SHA-256 checksums</a> · <a href="https://github.com/slopesweb/agent-survival-kit/blob/main/DESKTOP.md">Setup guide</a> · <a href="https://github.com/slopesweb/agent-survival-kit/blob/main/launch/README.md">Press kit</a>
+<div class="shots">
+<figure><a href="images/timeline.png"><img loading="lazy" src="images/timeline.png" alt="Time Machine shows drift in the invoice branch"></a><figcaption>01 &nbsp; Review the last decision and the current Git state.</figcaption></figure>
+<figure><a href="images/recovery.png"><img loading="lazy" src="images/recovery.png" alt="Recovery highlights a change from decimal rounding to integer truncation"></a><figcaption>02 &nbsp; Compare the saved calculation before extracting a copy.</figcaption></figure>
+</div>
+<small>ACTUAL LINUX APP &nbsp; / &nbsp; SAMPLE REPOSITORY &nbsp; / &nbsp; OPEN FOR FULL SIZE</small></section>
 <section><small>CLI &nbsp; / &nbsp; PRIVATE BACKUPS</small>
 <h2>Choose exactly what to keep</h2>
 <p>Checkpoints remember Git state. The optional vault saves selected file contents before an interruption. Preview the archive, then extract only what you need into a new folder.</p>

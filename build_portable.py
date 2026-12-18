@@ -75,7 +75,7 @@ with tempfile.TemporaryDirectory() as tmp:
     env = {k: v for k, v in os.environ.items() if not k.upper().startswith(("PYTHON", "VIRTUAL_ENV"))}
     git = Path(shutil.which("git")).parent
     env["PATH"] = os.pathsep.join([str(git), os.defpath, str(Path(os.environ.get("SystemRoot", "/")) / "System32")])
-    env["QT_QPA_PLATFORM"] = "offscreen"
+    env["QT_QPA_PLATFORM"] = {"Windows": "windows", "macOS": "cocoa", "Linux": "offscreen"}[system]
     report = Path("screens").resolve()
     subprocess.run([str(fresh / name / exe), "--verify-bundle", str(report)], env=env,
                    cwd=fresh, check=True, timeout=115)

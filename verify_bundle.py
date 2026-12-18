@@ -11,6 +11,9 @@ from ask_desktop import QApplication, Desktop, Recovery, STYLE, ws, kit
 def verify(output):
     output.mkdir(exist_ok=False)
     app = QApplication([])
+    from PySide6.QtGui import QFontMetrics
+    if not all(QFontMetrics(app.font()).inFont(ch) for ch in "Agent Survival Kit 0123456789"):
+        raise RuntimeError("Desktop font unavailable")
     app.setStyleSheet(STYLE)
     window = Desktop()
     window.show()
@@ -66,7 +69,10 @@ def verify(output):
                                "Round once, when the final invoice total is calculated."]))
             else:
                 kit.capture(window.directory)
-        window.controls[1].click()
+                rows, _ = kit.journal(window.directory)
+                rows[0]["saved"] = f"2026-12-18T09:{10+index*5:02}:00+00:00"
+                kit.atomic_write(window.directory / "auto.json", rows)
+        window.refresh()
         idle()
         if window.table.rowCount() < 6 or "MATCH" not in window.stats.text():
             raise RuntimeError("Checkpoint comparison failed")
