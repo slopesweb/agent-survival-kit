@@ -313,3 +313,11 @@ survival.capture(survival.Path('.git/agent-survival'))
         for client in ["codex", "claude"]:
             config = json.loads(self.cli("hooks", "--client", client))
             self.assertEqual(set(config["hooks"]), {"SessionStart", "Stop"})
+
+    def test_utf8_error_stream(self):
+        import os
+        result = subprocess.run([sys.executable, CLI, "watch", "--once", "--interval", "0"],
+                                cwd=self.root, capture_output=True,
+                                env={**os.environ, "PYTHONIOENCODING": "cp1252"})
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("1–86400", result.stderr.decode("utf-8"))
