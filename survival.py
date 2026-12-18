@@ -150,7 +150,8 @@ def journal(directory):
                 raise ValueError("Invalid journal")
             return [validate(row) for row in rows], name
         except (ValueError, RecursionError):
-            print("Damaged " + name + ". Checking fallback.", file=sys.stderr)
+            if sys.stderr is not None:
+                print("Damaged " + name + ". Checking fallback.", file=sys.stderr)
     if (directory / "auto.json").exists() or (directory / "previous.json").exists():
         raise ValueError("No readable automatic generation")
     return [], None
@@ -584,7 +585,7 @@ button.onclick=()=>button.setAttribute("aria-pressed",String(document.body.class
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--version", action="version", version="0.4.0")
+    parser.add_argument("--version", action="version", version="0.5.0")
     commands = parser.add_subparsers(dest="command", required=True)
     vault = commands.add_parser("backup")
     vault.add_argument("vault", type=Path)

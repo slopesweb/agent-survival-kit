@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "extutil-agent-survival-kit"
-version = "0.4.0"
+version = "0.5.0"
 description = "Git-aware checkpoints, encrypted recovery and agent continuity"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -12,13 +12,17 @@ license = {file = "LICENSE"}
 
 [project.optional-dependencies]
 vault = ["cryptography>=46"]
+desktop = ["cryptography>=46", "PySide6-Essentials>=6.8,<7"]
 
 [project.scripts]
 agent-survival = "survival:entry"
+
+[project.gui-scripts]
+agent-survival-desktop = "ask_desktop:main"
 
 [project.urls]
 Homepage = "https://slopesweb.github.io/agent-survival-kit/"
 Source = "https://github.com/slopesweb/agent-survival-kit"
 
 [tool.setuptools]
-py-modules = ["survival"]
+py-modules = ["survival", "ask_desktop", "ask_workspace"]
