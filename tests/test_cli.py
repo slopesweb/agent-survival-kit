@@ -163,3 +163,124 @@ class Worktree(unittest.TestCase):
         self.record.write_text("broken")
         self.cli("checkpoint", "--next", "Check", code=1)
         self.assertEqual(self.record.read_text(), "broken")
+
+    def test_watch_kill_and_resume(self):
+        self.save()
+        manual = self.record.read_bytes()
+        proc = subprocess.Popen([sys.executable, CLI, "watch", "--interval", "1"],
+                                cwd=self.root, stdout=subprocess.PIPE, text=True)
+        try:
+            self.assertIn("Saved", proc.stdout.readline())
+            self.file.write_text("edited")
+            self.assertIn("Saved", proc.stdout.readline())
+            proc.kill()
+            proc.wait(timeout=5)
+        finally:
+            if proc.poll() is None:
+                proc.kill()
+                proc.wait()
+            proc.stdout.close()
+        self.assertIn("MATCH", self.cli("recover", "--auto"))
+        self.cli("recover", "--auto", "2", code=2)
+        self.file.write_text("edited after crash")
+        self.cli("recover", "--auto", code=2)
+        self.assertIn("Saved", self.cli("watch", "--once"))
+        self.assertEqual(manual, self.record.read_bytes())
+        self.assertEqual(self.file.read_text(), "edited after crash")
+
+    def test_rotation_and_dedup(self):
+        self.cli("watch", "--once")
+        self.assertIn("Unchanged", self.cli("watch", "--once"))
+        self.assertEqual(len(self.cli("history").splitlines()), 1)
+        for i in range(21):
+            self.file.write_text(str(i))
+            self.cli("watch", "--once")
+        self.assertEqual(len(self.cli("history").splitlines()), 20)
+
+    def test_corrupt_auto_fallback(self):
+        self.cli("watch", "--once")
+        self.file.write_text("updated")
+        self.cli("watch", "--once")
+        auto = self.record.with_name("auto.json")
+        auto.write_text("{")
+        self.assertIn("DRIFT", self.cli("recover", "--auto", code=2))
+        self.cli("watch", "--once")
+        self.assertIn("MATCH", self.cli("recover", "--auto"))
+        self.record.with_name("previous.json").write_text("[]")
+        auto.write_text("[]")
+        self.cli("watch", "--once", code=1)
+        self.assertEqual(auto.read_text(), "[]")
+
+    def test_hook_contract(self):
+        import shlex
+        config = json.loads(self.cli("hooks"))["hooks"]
+        def event(name, actual=None):
+            command = shlex.split(config[name][0]["hooks"][0]["command"])
+            payload = dict(hook_event_name=actual or name, last_assistant_message="private text")
+            return subprocess.run(command, input=json.dumps(payload), text=True, cwd=self.root, capture_output=True)
+        self.assertEqual(event("Stop", "SessionStart").returncode, 1)
+        self.assertEqual(event("Stop").returncode, 0)
+        self.assertNotIn("private text", self.record.with_name("auto.json").read_text())
+        self.assertIn("MATCH", json.loads(event("SessionStart").stdout)["systemMessage"])
+        self.file.write_text("change")
+        self.assertIn("DRIFT", json.loads(event("SessionStart").stdout)["systemMessage"])
+
+    def test_branch_isolation(self):
+        self.cli("checkpoint", "--next", "Original", "--decision", "Original decision")
+        self.git("switch", "-qc", "different")
+        self.cli("watch", "--once")
+        self.assertNotIn("Original", self.cli("export", "--auto"))
+
+    def test_concurrent_capture(self):
+        jobs = [subprocess.Popen([sys.executable, CLI, "watch", "--once"],
+                                 cwd=self.root, stdout=subprocess.DEVNULL) for _ in range(5)]
+        self.assertEqual([j.wait(timeout=15) for j in jobs], [0]*5)
+        self.assertEqual(len(self.cli("history").splitlines()), 1)
+
+    def test_auto_symlink(self):
+        self.cli("init")
+        self.record.with_name("auto.json").symlink_to(self.file)
+        self.cli("watch", "--once", code=1)
+        self.assertEqual(self.file.read_text(), "one")
+
+    def test_missing_auto(self):
+        self.cli("recover", "--auto", code=1)
+        self.cli("watch", "--interval", "0", "--once", code=1)
+
+    def test_dashboard_auto(self):
+        self.cli("checkpoint", "--next", "</article><script>alert(1)</script>")
+        self.cli("watch", "--once")
+        self.file.write_text("change")
+        self.cli("watch", "--once")
+        report = self.cli("dashboard", "--auto", "2", code=2)
+        self.assertEqual(report.count("<option "), 2)
+        self.assertIn("&lt;script&gt;", report)
+        self.assertNotIn("<script>alert", report)
+        self.assertIn("MATCH", report)
+        self.assertIn("DRIFT", report)
+
+    def test_demo(self):
+        import demo
+        self.assertEqual((CLI.parent / "docs/recovery.html").read_text(), demo.render())
+        self.assertIn("FICTIONAL DATA", demo.render())
+
+    def test_interruption_during_commit(self):
+        self.cli("watch", "--once")
+        self.file.write_text("work in progress")
+        script = """
+import os, signal, sys
+sys.path.insert(0, sys.argv[1])
+import survival
+original = os.replace
+def interrupt(src, dst):
+    if dst.name == 'auto.json':
+        os.kill(os.getpid(), signal.SIGKILL)
+    original(src, dst)
+os.replace = interrupt
+survival.capture(survival.Path('.git/agent-survival'))
+"""
+        result = subprocess.run([sys.executable, "-c", script, str(CLI.parent)], cwd=self.root)
+        self.assertEqual(result.returncode, -9)
+        self.assertIn("DRIFT", self.cli("recover", "--auto", code=2))
+        self.cli("watch", "--once")
+        self.assertIn("MATCH", self.cli("recover", "--auto"))

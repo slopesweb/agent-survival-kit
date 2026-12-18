@@ -1,5 +1,13 @@
 # Release notes
 
+## 0.3.0 — 2026-12-18
+
+- Monitor changes in the foreground or take one automatic checkpoint.
+- Retain twenty automatic records separately from manual history and fall back to the previous readable generation.
+- Generate command hook configuration for local Codex and Claude Code. No configuration is changed automatically.
+- Compare records and filter differences in an offline interactive dashboard.
+- Keep reading v1 and v2 checkpoint metadata. Automatic capture requires POSIX locking. No files are restored or uploaded.
+
 ## 0.2.0 — 2026-12-18
 
 - Preserve earlier checkpoints, including valid v1 records on the first subsequent save.

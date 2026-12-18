@@ -7,7 +7,7 @@ Your AI session ends in the middle of a fix. A teammate edits the same file. Git
 
 Agent Survival Kit compares a local checkpoint with the current branch, commit, staging area and changed files. It prints **MATCH** or **DRIFT** and a handoff you can review before sharing with any coding assistant.
 
-**v0.2.0 · Python 3.10+ · Git · Standard library only · No accounts or API keys**
+**v0.3.0 · Python 3.10+ · Git · Standard library only · No accounts or API keys**
 
 ## Try it in a disposable clone
 
@@ -41,7 +41,27 @@ python3 "$KIT" handoff
 
 **A checkpoint is metadata, not a backup.** Earlier records stay in local history. Commit or back up your code separately. No files are restored, staged, committed or pushed by the CLI. Keep secrets out of the next step and review the output before pasting it anywhere.
 
-## New in 0.2
+## Automatic recovery in 0.3
+
+Run the monitor in a separate terminal on Linux, macOS or WSL. The first capture runs immediately. Subsequent scans skip unchanged states. Stop with Ctrl+C.
+
+```sh
+python3 "$KIT" watch --interval 30
+```
+
+After an interruption, check the previous state **before restarting** the monitor. The automatic history retains up to twenty distinct records. Manual history stays separate.
+
+```sh
+python3 "$KIT" recover --auto
+python3 "$KIT" history
+python3 "$KIT" dashboard --auto > ../recovery.html
+```
+
+[Explore the interactive sample](https://slopesweb.github.io/agent-survival-kit/recovery.html) · [Connect Codex or Claude Code](GUIDE.md#native-command-hooks)
+
+The offline dashboard lets you select a record and show only differences. It compares records with the worktree observed at generation time. Treat the report as private. A sudden shutdown may lose changes since the last successful capture.
+
+## Portable workflow
 
 - Compare an older checkpoint with `history` and `recover --id ID`.
 - Carry decisions between clones with `export` and `recover --from-file PATH`.

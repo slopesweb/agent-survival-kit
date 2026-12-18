@@ -1,6 +1,6 @@
 # Field guide
 
-Run Python 3.10+ with Git in a trusted local project. Use one writer at a time. Pause editors, generators and agents during capture and comparison.
+Run Python 3.10+ with Git in a trusted local project. Use one manual writer at a time. Pause editors and generators for the most reliable manual comparisons. Automatic writers share a local advisory lock.
 
 | Command | Result |
 | --- | --- |
@@ -24,6 +24,36 @@ Successful commands return 0. Operational errors return 1. A comparison with dri
 The record lives in agent-survival/latest.json inside the worktree's Git directory. Linked worktrees have independent records. It stays behind when you clone elsewhere. Earlier records remain in the same directory. Review all copies and exports when removing a note. There is no cloud sync, chat capture, executable instruction replay or automatic recovery.
 
 The digest depends on Git's view of changes. Ignored untracked files, unsaved editor buffers, external services, hidden index changes and nested repository contents are outside scope. Changed submodule directories can cause an error. Large changed files take time to read. Git configuration and line ending conversions can affect comparisons. A matching digest proves neither correctness nor authorship.
+
+## Automatic capture and crash recovery
+
+Use a local filesystem on Linux, macOS or WSL. Run `python3 survival.py watch` from a trusted Git worktree with an existing commit. The default delay between scans is 30 seconds. Choose `--interval 1` through `--interval 86400` or use `watch --once` for one scan. The foreground process ends with Ctrl+C. No service is installed.
+
+The monitor fingerprints the Git index, changed files and untracked files. A changed state must agree across two scans. This reduces races without freezing Git. Large files increase CPU and disk use. Unstable samples are skipped. On an operational error the monitor exits, leaving its last valid state available.
+
+1. After a crash, stop other writers. Run `recover --auto` before starting a new monitor or another agent turn. Check stderr for fallback warnings.
+2. Use `history` to see timestamps. Select a previous entry with `recover --auto 2` or `handoff --auto 2 --agent codex`. Positions shift when a new capture arrives. Export a specific record to keep it.
+3. Run `dashboard --auto > ../recovery.html` and open the result. This report embeds the automatic history. Without --auto only the selected manual or external record is shown. The exit code reflects the initial selection. Code 2 with DRIFT still produces a report.
+4. Inspect Git changes, restore missing files from your own backups if needed and rerun relevant tests. Save a fresh manual checkpoint before resuming.
+
+Automatic capture uses auto.json and previous.json in the same private directory as latest.json. A flushed temporary file replaces each generation atomically. Interrupted writes may leave incomplete temporary files. The reader reports a damaged primary and tries the previous generation. Preserve the directory before investigating damage. If neither copy is valid, capture refuses to overwrite them. A fallback may be older than expected. This is metadata recovery only.
+
+The latest manual note and decisions are reused only on the same branch and commit. They can still be stale. Use `recover` without --auto to compare against explicit human intent. Neither monitoring nor a matching result certifies that edits are correct.
+
+## Native command hooks
+
+Run `python3 /absolute/path/to/survival.py hooks` to print JSON for both supported clients. Use a trusted, stable installation outside the repository. The generated commands include the current absolute Python and script paths. Inspect them before installing. Keep them local and regenerate them if paths change.
+
+| Client | Project configuration | Reference |
+| --- | --- | --- |
+| Local Codex | .codex/hooks.json in a trusted project | [Codex hooks](https://developers.openai.com/codex/hooks/) |
+| Claude Code | .claude/settings.local.json | [Claude Code hooks](https://code.claude.com/docs/en/hooks) |
+
+Merge the two event entries into your existing hooks object. Preserve unrelated settings. Review and approve the commands in the client as required and start a fresh session in the target repository. Remove only those command entries to uninstall. This tool never grants trust or installs hooks silently.
+
+- Stop requests one automatic checkpoint at the end of a turn. SessionStart compares the newest automatic record and emits a systemMessage when one exists. No note or prompt is sent back.
+- A hard crash may skip Stop entirely. Run the foreground monitor for mid-turn protection. Hook commands use the process working directory and expect the event JSON on stdin. Payloads over 1 MiB are rejected. Check client logs and history for skipped captures.
+- Smoke test in a disposable clone. Finish a turn, verify `history` contains an automatic record, change a file and begin a new session. Expect DRIFT. Large worktrees can exceed client timeouts.
 
 ## Portable workflow in 0.2.0
 

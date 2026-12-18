@@ -10,3 +10,4 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 -m unittest discover -s tests -v
+      - run: python3 tests/browser.py

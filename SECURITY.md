@@ -9,3 +9,7 @@ Use trusted worktrees only. Git can invoke configured helpers and filters. The C
 Version 0.2 retains earlier notes and decisions in the worktree's Git metadata directory. Protect all history, exported JSON, HTML and Markdown as plaintext. The CLI rejects some common token prefixes, private key headers and credential assignments. This heuristic misses arbitrary secrets and may flag benign examples. Never supply credentials on the command line. Review exported content manually. Records have no authenticated origin.
 
 [EXTUTIL](https://extutil.com/)
+
+## Automatic monitoring
+
+Run only in trusted local repositories. Monitor captures can read large untracked files and inherit Git helpers. Hook input is parsed in memory. The adapter does not store event bodies. Use a trusted script path outside the worktree and inspect permissions before enabling hooks. Do not commit generated machine-specific configuration. Automatic records, the previous generation, temporary files and reports may retain sensitive notes. A full automatic dashboard includes multiple checkpoints. Keep reports outside web roots and shared directories. Do not rely on advisory locking on network filesystems.

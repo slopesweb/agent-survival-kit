@@ -20,3 +20,11 @@ O primeiro resultado deve ser **MATCH**. Depois da alteração, **DRIFT** e cód
 Cada checkpoint preserva o registro anterior no histórico local. Use `history` para listar os registros e `recover --id ID` para comparar uma versão anterior. Ele guarda metadados e sua anotação em texto simples. Mantenha backups separados e nunca escreva senhas ou tokens na anotação.
 
 [EXTUTIL](https://extutil.com/) · [slopesweb@gmail.com](mailto:slopesweb@gmail.com) · [WhatsApp +55 77 99944-8117](https://wa.me/5577999448117)
+
+## Novidades da v0.3.0
+
+No Linux, macOS ou WSL, rode `python3 survival.py watch` em outro terminal. O monitor verifica o projeto a cada 30 segundos e conserva até 20 registros automáticos. Para interromper, use Ctrl+C.
+
+Depois de uma queda, rode `python3 survival.py recover --auto` antes de reiniciar o monitor. Gere o painel com `python3 survival.py dashboard --auto > ../recovery.html`. O relatório contém dados locais em texto simples. Ele não restaura arquivos nem inclui alterações posteriores à última captura.
+
+[Experimentar o painel](https://slopesweb.github.io/agent-survival-kit/recovery.html) · [Configurar Codex e Claude Code](GUIDE.md#native-command-hooks)
