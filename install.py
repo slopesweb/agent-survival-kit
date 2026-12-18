@@ -10,7 +10,7 @@ import venv
 def install():
     if sys.version_info < (3, 10) or not shutil.which("git"):
         raise SystemExit("Install Python 3.10+ and Git first.")
-    root = Path.home() / "AgentSurvival" / "0.5.0"
+    root = Path.home() / "AgentSurvival" / "0.6.0"
     if root.exists():
         raise SystemExit(f"Installation folder already exists. Review it first: {root}")
     root.mkdir(mode=0o700, parents=True)

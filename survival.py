@@ -585,7 +585,7 @@ button.onclick=()=>button.setAttribute("aria-pressed",String(document.body.class
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--version", action="version", version="0.5.0")
+    parser.add_argument("--version", action="version", version="0.6.0")
     commands = parser.add_subparsers(dest="command", required=True)
     vault = commands.add_parser("backup")
     vault.add_argument("vault", type=Path)

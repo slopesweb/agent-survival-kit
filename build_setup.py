@@ -9,7 +9,7 @@ with (dest / "SHA256SUMS.txt").open("w", encoding="ascii", newline="\n") as chec
     for script in sorted(Path("installers").iterdir()):
         if script.name not in {"macOS.command", "Windows.cmd", "Linux.sh"}:
             continue
-        name = dest / f"Agent-Survival-Kit-0.5.0-{script.stem}.zip"
+        name = dest / f"Agent-Survival-Kit-0.6.0-{script.stem}.zip"
         with zipfile.ZipFile(name, "w", compression=zipfile.ZIP_DEFLATED) as archive:
             for item in ["survival.py", "ask_desktop.py", "ask_workspace.py", "install.py",
                          "pyproject.toml", "LICENSE", "README.md", "GUIDE.md", "DESKTOP.md", "SECURITY.md"]:

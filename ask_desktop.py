@@ -7,7 +7,7 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 
 from PySide6.QtCore import Qt, QTimer, QPoint
-from PySide6.QtGui import QColor, QIcon, QPainter, QPixmap, QPolygon
+from PySide6.QtGui import QFontDatabase, QColor, QIcon, QPainter, QPixmap, QPolygon
 from PySide6.QtWidgets import (
     QApplication, QDialog, QFileDialog, QHBoxLayout, QHeaderView, QInputDialog,
     QLabel, QLineEdit, QListWidget, QListWidgetItem, QMainWindow, QMenu, QMessageBox,
@@ -30,6 +30,7 @@ QPushButton:disabled {color:#718998;background:#152332}
 QListWidget,QTableWidget,QPlainTextEdit,QTextEdit,QLineEdit {
 background:#0b2030;border:1px solid #214053;border-radius:7px;padding:6px;
 selection-background-color:#206153;selection-color:white}
+QTableWidget {alternate-background-color:#0f2737}
 QHeaderView::section {background:#103041;color:#abcedb;padding:8px;border:none}
 QListWidget::item {padding:8px}
 QSplitter::handle {background:#123246}
@@ -101,6 +102,8 @@ class Recovery(QDialog):
         self.list = select_list(files)
         self.preview = QTextEdit()
         self.preview.setReadOnly(True)
+        self.preview.setFont(QFontDatabase.systemFont(QFontDatabase.SystemFont.FixedFont))
+        self.preview.setStyleSheet("font-family: monospace; font-size: 15px; padding: 12px")
         split.addWidget(self.list)
         split.addWidget(self.preview)
         split.setSizes([260, 600])
@@ -150,7 +153,7 @@ class Recovery(QDialog):
 class Desktop(QMainWindow):
     def __init__(self):
         super().__init__()
-        self.setWindowTitle("Agent Survival Kit · Desktop 0.5.0")
+        self.setWindowTitle("Agent Survival Kit · Desktop 0.6.0")
         self.setWindowIcon(icon())
         self.resize(1140, 720)
         self.directory = self.vault = self.future = None
@@ -163,6 +166,9 @@ class Desktop(QMainWindow):
         outer.setSpacing(14)
         bar = QHBoxLayout()
         outer.addLayout(bar)
+        symbol = QLabel()
+        symbol.setPixmap(self.windowIcon().pixmap(44, 44))
+        bar.addWidget(symbol)
         bar.addWidget(label("Agent Survival Kit", "brand"), 1)
         button(bar, "Discover projects", self.discover)
         button(bar, "Open project", self.choose, True)
@@ -184,6 +190,9 @@ class Desktop(QMainWindow):
         self.table.horizontalHeader().setSectionResizeMode(2, QHeaderView.ResizeMode.Stretch)
         self.table.verticalHeader().hide()
         self.table.setShowGrid(False)
+        self.table.verticalHeader().setDefaultSectionSize(43)
+        self.table.setAlternatingRowColors(True)
+        self.table.setFocusPolicy(Qt.FocusPolicy.ClickFocus)
         self.table.setEditTriggers(QTableWidget.EditTrigger.NoEditTriggers)
         self.table.setSelectionBehavior(QTableWidget.SelectionBehavior.SelectRows)
         self.table.setSelectionMode(QTableWidget.SelectionMode.SingleSelection)
@@ -256,7 +265,8 @@ class Desktop(QMainWindow):
         self.entries = []
         self.table.setRowCount(0)
         self.detail.clear()
-        self.project.setText(str(Path.cwd()))
+        self.project.setText("WORKTREE    /    " + Path.cwd().name)
+        self.project.setToolTip(str(Path.cwd()))
         self.stats.setText("Reading Git state…")
         self.enable()
         self.refresh()
@@ -297,7 +307,7 @@ class Desktop(QMainWindow):
         status = "No checkpoint"
         if self.entries:
             status = "MATCH" if self.entries[0][1]["state"] == self.state else "DRIFT"
-        self.stats.setText(f"Agent health   /   {status}    ·    {self.state['changes']} changed paths    ·    CLI monitor  {watch}    ·    Auto Vault  {'ON' if self.vault else 'OFF'}")
+        self.stats.setText(f"Agent health   /   {status}    ·    {self.state['branch']}    ·    {self.state['changes']} changed paths    ·    CLI monitor  {watch}    ·    Auto Vault  {'ON' if self.vault else 'OFF'}")
         self.table.setRowCount(0)
         self.detail.clear()
         for i, (source, row) in enumerate(self.entries):
@@ -314,7 +324,7 @@ class Desktop(QMainWindow):
         row = self.entries[index][1]
         delta = [k for k in self.state if self.state[k] != row["state"][k]]
         self.detail.setPlainText("\n\n".join(["DRIFT · " + ", ".join(delta) if delta else "MATCH",
-            row["state"]["head"], "Recorded next step\n" + row["next"], *row["decisions"]]))
+            "COMMIT   /   " + row["state"]["head"][:12], "NEXT STEP\n" + row["next"], *["DECISION\n" + item for item in row["decisions"]]]))
 
     def configure(self):
         try:

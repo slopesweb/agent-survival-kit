@@ -1,12 +1,12 @@
-# Agent Survival Desktop 0.5.0
+# Agent Survival Desktop 0.6.0
 
 Install Git and 64-bit Python 3.12 with pip and venv. Extract the ZIP into a new folder. The installer downloads the open-source Qt and cryptography dependencies into an isolated environment. Use a standard user account. No administrator rights or API keys are required.
 
 | System | Install from extracted folder | Launch from your home directory |
 | --- | --- | --- |
-| Windows | Install.cmd | AgentSurvival/0.5.0/Launch.cmd |
-| Linux | sh Install.sh | AgentSurvival/0.5.0/Launch.sh |
-| macOS | sh Install.command | AgentSurvival/0.5.0/Launch.command |
+| Windows | Install.cmd | AgentSurvival/0.6.0/Launch.cmd |
+| Linux | sh Install.sh | AgentSurvival/0.6.0/Launch.sh |
+| macOS | sh Install.command | AgentSurvival/0.6.0/Launch.command |
 
 From a Git clone run `python install.py`. For a custom active virtual environment use `python -m pip install ".[desktop]"` and `agent-survival-desktop`. The installers are source scripts. They are unsigned and require access to Python package indexes. Inspect the extracted scripts before running them. The Git CLI must be on PATH. Linux needs the system libraries used by Qt and its platform plugin.
 

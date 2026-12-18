@@ -11,7 +11,7 @@ with tempfile.TemporaryDirectory() as tmp:
     with zipfile.ZipFile(archive) as package:
         package.extractall(tmp)
     subprocess.run([sys.executable, "install.py"], cwd=tmp, check=True)
-root = Path.home() / "AgentSurvival" / "0.5.0"
+root = Path.home() / "AgentSurvival" / "0.6.0"
 binary = root / "env" / ("Scripts" if sys.platform == "win32" else "bin")
 assert list(root.glob("Launch.*"))
 assert list(binary.glob("agent-survival-desktop*"))
