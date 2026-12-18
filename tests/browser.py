@@ -39,3 +39,32 @@ with tempfile.TemporaryDirectory() as temp:
         if f"<title>Verified {width}</title>" not in out:
             raise SystemExit(f"Dashboard check failed at {width}")
         print(f"Dashboard verified at {width}px")
+
+# Exercise the public download section and decode the real images locally.
+site = Path(__file__).resolve().parents[1] / "docs"
+with tempfile.TemporaryDirectory() as temp:
+    path = Path(temp) / "homepage.html"
+    script = """
+    window.addEventListener('load', async () => {
+      const shots = [...document.querySelectorAll('.shots img')];
+      for (const image of shots) {
+        image.loading = 'eager';
+        if (!image.complete) await new Promise(resolve => image.onload = resolve);
+      }
+      document.querySelectorAll('button')[1].click();
+      if (shots.length === 2 && shots.every(img => img.naturalWidth > 800)
+          && document.querySelectorAll('.portable a').length === 3
+          && document.querySelector('output').textContent.includes('DRIFT')
+          && document.documentElement.scrollWidth <= innerWidth)
+        document.title = 'Passed';
+    });
+    """
+    source = (site / "index.html").read_text().replace('loading="lazy"', 'loading="eager"').replace("<head>", f'<head><base href="{site.as_uri()}/">')
+    path.write_text(source.replace("</body>", "<script>" + script + "</script></body>"))
+    for width in (360, 768, 1440):
+        out = subprocess.check_output([chrome, "--headless", "--no-sandbox", "--disable-gpu",
+              "--disable-background-networking", "--virtual-time-budget=4500", "--hide-scrollbars",
+              "--user-data-dir=" + temp + "/profile", f"--window-size={width},1100",
+              "--dump-dom", path.as_uri()], text=True, timeout=40)
+        if "<title>Passed</title>" not in out:
+            raise SystemExit(f"Homepage check failed at {width}")

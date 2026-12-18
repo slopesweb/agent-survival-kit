@@ -33,9 +33,11 @@ with tempfile.TemporaryDirectory() as tmp:
         shutil.copy(file, root)
     notices = root / "notices"
     notices.mkdir()
+    for license_name in ("GPL-3.txt", "LGPL-3.txt"):
+        shutil.copy(Path("licenses") / license_name, notices)
     versions = ["Python " + platform.python_version()]
     for location in [Path(os.__file__).parent / "LICENSE.txt", Path(sys.base_prefix) / "LICENSE.txt",
-                     Path(sys.base_prefix) / "LICENSE", Path("/tmp/python-license.txt")]:
+                     Path(sys.base_prefix) / "LICENSE"]:
         if location.is_file():
             shutil.copy(location, notices / "Python.txt")
             break
