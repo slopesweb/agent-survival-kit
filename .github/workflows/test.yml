@@ -4,10 +4,42 @@ permissions:
   contents: read
 jobs:
   test:
-    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - run: python3 -m unittest discover -s tests -v
-      - run: python3 tests/browser.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install ".[vault]"
+      - run: agent-survival --version
+      - run: python -m unittest discover -s tests -v
+      - if: runner.os == 'Linux'
+        run: python tests/browser.py
+  clients:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - client: codex
+            package: '@openai/codex'
+          - client: claude
+            package: '@anthropic-ai/claude-code'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install -g "${{ matrix.package }}"
+      - run: python3 tests/client_smoke.py ${{ matrix.client }}

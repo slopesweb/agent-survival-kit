@@ -215,7 +215,9 @@ class Worktree(unittest.TestCase):
         import shlex
         config = json.loads(self.cli("hooks"))["hooks"]
         def event(name, actual=None):
-            command = shlex.split(config[name][0]["hooks"][0]["command"])
+            command = config[name][0]["hooks"][0]["command"]
+            if sys.platform != "win32":
+                command = shlex.split(command)
             payload = dict(hook_event_name=actual or name, last_assistant_message="private text")
             return subprocess.run(command, input=json.dumps(payload), text=True, cwd=self.root, capture_output=True)
         self.assertEqual(event("Stop", "SessionStart").returncode, 1)
@@ -237,6 +239,7 @@ class Worktree(unittest.TestCase):
         self.assertEqual([j.wait(timeout=15) for j in jobs], [0]*5)
         self.assertEqual(len(self.cli("history").splitlines()), 1)
 
+    @unittest.skipIf(sys.platform == "win32", "requires symlink privilege")
     def test_auto_symlink(self):
         self.cli("init")
         self.record.with_name("auto.json").symlink_to(self.file)
@@ -264,6 +267,7 @@ class Worktree(unittest.TestCase):
         self.assertEqual((CLI.parent / "docs/recovery.html").read_text(), demo.render())
         self.assertIn("FICTIONAL DATA", demo.render())
 
+    @unittest.skipIf(sys.platform == "win32", "POSIX SIGKILL")
     def test_interruption_during_commit(self):
         self.cli("watch", "--once")
         self.file.write_text("work in progress")
@@ -284,3 +288,28 @@ survival.capture(survival.Path('.git/agent-survival'))
         self.assertIn("DRIFT", self.cli("recover", "--auto", code=2))
         self.cli("watch", "--once")
         self.assertIn("MATCH", self.cli("recover", "--auto"))
+
+    def test_restart_gate(self):
+        self.cli("watch", "--once")
+        marker = self.record.with_name("watch.running")
+        marker.write_text("{}")
+        self.assertIn("Interrupted", self.cli("doctor"))
+        self.cli("watch", code=2)
+        self.assertTrue(marker.exists())
+
+    def test_portfolio(self):
+        self.cli("watch", "--once")
+        page = self.cli("portfolio", ".", "..")
+        self.assertIn("MATCH", page)
+        self.assertIn("Unavailable", page)
+        self.assertNotIn("sample.txt", page)
+        self.assertIn("DRIFT", self.drift_report())
+
+    def drift_report(self):
+        self.file.write_text("dirty")
+        return self.cli("portfolio", ".")
+
+    def test_client_configs(self):
+        for client in ["codex", "claude"]:
+            config = json.loads(self.cli("hooks", "--client", client))
+            self.assertEqual(set(config["hooks"]), {"SessionStart", "Stop"})
