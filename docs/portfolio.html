@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project overview · Agent Survival Kit</title><style>
+*{box-sizing:border-box}body{background:#04111c;color:#abc5d4;font:16px/1.6 system-ui;max-width:1120px;margin:auto;padding:5%}
+header,small,a{color:#38efbc}h1,h2{color:white;line-height:1.1;letter-spacing:-.04em}h1{font-size:clamp(38px,6vw,68px)}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin:26px 0}
+article,button,input{background:#0b2130;border:1px solid #26465a;border-radius:14px;padding:24px;overflow-wrap:anywhere}
+.alert small{color:#ffad77}small{font:bold 14px monospace}button,input{font:inherit;color:white;padding:10px 14px;max-width:100%;margin:4px 0}
+button{cursor:pointer}button[aria-pressed=true]{background:#38efbc;color:#04111c}</style>
+<header>▲ &nbsp; AGENT SURVIVAL KIT &nbsp; / &nbsp; FICTIONAL DEMO</header>
+<h1>Project overview</h1><input type="search" placeholder="Find project or branch" aria-label="Find project or branch">
+<button aria-pressed="false">Needs review</button> <output></output><main><article class="ok"><small>MATCH</small><h2>Harbor</h2><code>main</code><p>0 changed paths</p>Monitor · Active or locked</article><article class="alert"><small>DRIFT</small><h2>Field Notes</h2><code>fix/tax</code><p>4 changed paths</p>Monitor · Interrupted</article><article class="alert"><small>No capture</small><h2>Orchard</h2><code>main</code><p>2 changed paths</p>Monitor · Stopped</article><article class="ok"><small>MATCH</small><h2>Ledger</h2><code>release</code><p>3 changed paths</p>Monitor · Stopped</article><article class="alert"><small>DRIFT</small><h2>Beacon</h2><code>fix/rounding</code><p>1 changed paths</p>Monitor · Stopped</article><article class="ok"><small>MATCH</small><h2>Northwind</h2><code>main</code><p>0 changed paths</p>Monitor · Stopped</article></main>
+<footer>Latest automatic checkpoint per project · <a href="https://extutil.com/">EXTUTIL</a></footer>
+<script type="module">
+const q=document.querySelector("input"),b=document.querySelector("button");
+function update(){
+ let total=0;
+ document.querySelectorAll("article").forEach(a=>{
+ a.hidden=!a.textContent.toLowerCase().includes(q.value.toLowerCase())||(b.getAttribute("aria-pressed")==="true"&&a.classList.contains("ok"));
+ if(!a.hidden)total++;
+ });
+ document.querySelector("output").textContent=total+" visible";
+}
+q.oninput=update;b.onclick=()=>{b.setAttribute("aria-pressed",String(b.getAttribute("aria-pressed")!=="true"));update()};update();
+</script></html>

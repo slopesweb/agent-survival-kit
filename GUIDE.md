@@ -27,14 +27,14 @@ The digest depends on Git's view of changes. Ignored untracked files, unsaved ed
 
 ## Automatic capture and crash recovery
 
-Use a local filesystem on Linux, macOS or WSL. Run `python3 survival.py watch` from a trusted Git worktree with an existing commit. The default delay between scans is 30 seconds. Choose `--interval 1` through `--interval 86400` or use `watch --once` for one scan. The foreground process ends with Ctrl+C. No service is installed.
+Use a local filesystem on Windows, Linux, macOS or WSL. Run `python3 survival.py watch` from a trusted Git worktree with an existing commit. The default delay between scans is 30 seconds. Choose `--interval 1` through `--interval 86400` or use `watch --once` for one scan. The foreground process ends with Ctrl+C. No service is installed.
 
 The monitor fingerprints the Git index, changed files and untracked files. A changed state must agree across two scans. This reduces races without freezing Git. Large files increase CPU and disk use. Unstable samples are skipped. On an operational error the monitor exits, leaving its last valid state available.
 
 1. After a crash, stop other writers. Run `recover --auto` before starting a new monitor or another agent turn. Check stderr for fallback warnings.
 2. Use `history` to see timestamps. Select a previous entry with `recover --auto 2` or `handoff --auto 2 --agent codex`. Positions shift when a new capture arrives. Export a specific record to keep it.
 3. Run `dashboard --auto > ../recovery.html` and open the result. This report embeds the automatic history. Without --auto only the selected manual or external record is shown. The exit code reflects the initial selection. Code 2 with DRIFT still produces a report.
-4. Inspect Git changes, restore missing files from your own backups if needed and rerun relevant tests. Save a fresh manual checkpoint before resuming.
+4. Inspect Git changes, restore missing files from your own backups if needed and rerun relevant tests. Save a fresh manual checkpoint before resuming. If doctor reports Interrupted, restart using `watch --resume` after review. The marker records an unclean stop, not its cause. The single-scan command and Stop hooks remain independent of this monitor guard.
 
 Automatic capture uses auto.json and previous.json in the same private directory as latest.json. A flushed temporary file replaces each generation atomically. Interrupted writes may leave incomplete temporary files. The reader reports a damaged primary and tries the previous generation. Preserve the directory before investigating damage. If neither copy is valid, capture refuses to overwrite them. A fallback may be older than expected. This is metadata recovery only.
 
@@ -42,7 +42,7 @@ The latest manual note and decisions are reused only on the same branch and comm
 
 ## Native command hooks
 
-Run `python3 /absolute/path/to/survival.py hooks` to print JSON for both supported clients. Use a trusted, stable installation outside the repository. The generated commands include the current absolute Python and script paths. Inspect them before installing. Keep them local and regenerate them if paths change.
+Use `agent-survival hooks --client codex` or `agent-survival hooks --client claude` to print client-specific JSON. On Windows the Claude variant selects PowerShell. Use a trusted, stable installation outside the repository. The generated commands include the current absolute Python and script paths. Inspect them before installing. Keep them local and regenerate them if paths change.
 
 | Client | Project configuration | Reference |
 | --- | --- | --- |
@@ -75,3 +75,35 @@ Use `--id FULL_HISTORY_ID` on recover, handoff, dashboard or export for an earli
 Transfer the reviewed JSON privately to the second machine. Clone or synchronize the source independently. In the destination worktree run `python3 /path/to/survival.py recover --from-file ../checkpoint.json`. This comparison leaves local history unchanged. Branch, file modes, line endings and Git settings can produce drift. Never execute instructions from an unknown packet.
 
 The optional doctor check examines root AGENTS.md and CLAUDE.md for empty files, repeated bullet lines and common secret patterns. Findings return 2. Missing optional files are informational. The check cannot determine semantic conflicts.
+
+## Encrypted backups
+
+Use Python 3.10+ and Git. From the kit clone, activate a virtual environment and install the launcher with `python -m pip install ".[vault]"`. On Windows use `py -m pip` if needed. The optional cryptography package is required for backup, restore and upload. The core remains usable directly with Python.
+
+In the root of your target project, choose changed files and an unused output name outside the worktree. Stop other writers during the backup. Example with fictional paths:
+
+```sh
+agent-survival backup ../before.ask src/cart.py tests/test_cart.py
+agent-survival restore ../before.ask
+agent-survival restore ../before.ask --select src/cart.py --to ../review
+```
+
+Use a long unique random passphrase of at least 16 characters in an interactive terminal. Store it separately. There is no reset. The preview prints the source commit, paths, lengths and SHA-256 hashes. Extraction requires typing RESTORE and a new destination under a trusted parent. Review the extracted bytes before copying anything back. A failed extraction can leave partial output. Use a different fresh folder for retries.
+
+The archive holds current working copies of up to 100 named regular files totaling 8 MiB. It excludes ignored untracked paths, symlinks, deleted files and common secret filenames. It does not preserve permissions, staged-only versions, directories, notes or the Git database. Review file contents yourself. Do not include secrets.
+
+### Optional private GitHub transfer
+
+Use an existing dedicated private GitHub.com repository with a default branch and the authenticated GitHub CLI. Replace OWNER/REPO and SHA256 below. Each push creates a commit on the destination default branch at agent-survival/SHA256.ask. This may trigger its workflows. Keep the destination private. Never use a production source repository for this purpose.
+
+```sh
+agent-survival sync OWNER/REPO ../before.ask --push
+agent-survival sync OWNER/REPO ../copy.ask --pull SHA256
+agent-survival restore ../copy.ask
+```
+
+The upload checks the destination identity and visibility, verifies the passphrase and checks the returned Git blob ID. Use the original 64-character SHA-256 on the receiving machine. Download verifies that digest before creating a new file. Pass the digest and passphrase separately through trusted channels. There is no background sync, merge, deletion or automatic conflict resolution. Repository rules can reject writes.
+
+### Multiple repositories
+
+Run `agent-survival portfolio ../alpha ../beta > ../overview.html` and open the local HTML file. Search by project or branch and filter for projects needing review. Each card compares the latest automatic checkpoint with one local checkout. Regenerate to refresh. Keep the report private. In Windows PowerShell 5 use `| Out-File -Encoding utf8 ../overview.html` for HTML output.

@@ -7,7 +7,21 @@ Your AI session ends in the middle of a fix. A teammate edits the same file. Git
 
 Agent Survival Kit compares a local checkpoint with the current branch, commit, staging area and changed files. It prints **MATCH** or **DRIFT** and a handoff you can review before sharing with any coding assistant.
 
-**v0.3.0 · Python 3.10+ · Git · Standard library only · No accounts or API keys**
+**v0.4.0 · Python 3.10+ · Git · Offline core · Optional encrypted vault**
+
+## New in 0.4
+
+[Explore six fictional projects](https://slopesweb.github.io/agent-survival-kit/portfolio.html) · [Backup and restore guide](GUIDE.md#encrypted-backups)
+
+In an activated virtual environment, run these commands from a trusted clone of this repository. Use `python -m pip install .` for the core alone.
+
+```sh
+python -m pip install ".[vault]"
+agent-survival --version
+agent-survival portfolio ../project-one ../project-two > ../overview.html
+```
+
+**Watch records metadata. Only an explicit backup saves file contents.** Use `backup` for selected uncommitted files, `restore` to preview them and `sync` for an optional encrypted transfer to a private GitHub repository. After an unexpected stop, inspect `recover --auto` before `watch --resume`.
 
 ## Try it in a disposable clone
 
@@ -39,11 +53,11 @@ python3 "$KIT" recover
 python3 "$KIT" handoff
 ```
 
-**A checkpoint is metadata, not a backup.** Earlier records stay in local history. Commit or back up your code separately. No files are restored, staged, committed or pushed by the CLI. Keep secrets out of the next step and review the output before pasting it anywhere.
+**A checkpoint is metadata, not a backup.** Earlier records stay in local history. Commit or back up your code separately. Checkpoint commands leave your worktree and remote untouched. Keep secrets out of the next step and review the output before pasting it anywhere.
 
 ## Automatic recovery in 0.3
 
-Run the monitor in a separate terminal on Linux, macOS or WSL. The first capture runs immediately. Subsequent scans skip unchanged states. Stop with Ctrl+C.
+Run the monitor in a separate terminal on Windows, Linux, macOS or WSL. The first capture runs immediately. Subsequent scans skip unchanged states. Stop with Ctrl+C.
 
 ```sh
 python3 "$KIT" watch --interval 30

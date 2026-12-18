@@ -23,8 +23,16 @@ Cada checkpoint preserva o registro anterior no histórico local. Use `history` 
 
 ## Novidades da v0.3.0
 
-No Linux, macOS ou WSL, rode `python3 survival.py watch` em outro terminal. O monitor verifica o projeto a cada 30 segundos e conserva até 20 registros automáticos. Para interromper, use Ctrl+C.
+No Windows, Linux, macOS ou WSL, rode `python3 survival.py watch` em outro terminal. O monitor verifica o projeto a cada 30 segundos e conserva até 20 registros automáticos. Para interromper, use Ctrl+C.
 
 Depois de uma queda, rode `python3 survival.py recover --auto` antes de reiniciar o monitor. Gere o painel com `python3 survival.py dashboard --auto > ../recovery.html`. O relatório contém dados locais em texto simples. Ele não restaura arquivos nem inclui alterações posteriores à última captura.
 
 [Experimentar o painel](https://slopesweb.github.io/agent-survival-kit/recovery.html) · [Configurar Codex e Claude Code](GUIDE.md#native-command-hooks)
+
+## Versão 0.4.0
+
+Instale com `python -m pip install ".[vault]"` no clone do kit em um ambiente virtual. O monitor aceita Windows nativo. Após uma interrupção, confira `agent-survival recover --auto` antes de executar `agent-survival watch --resume`.
+
+O backup criptografado é opcional e manual. Na raiz do projeto, use `agent-survival backup ../trabalho.ask arquivo.py` para salvar um arquivo alterado. Confira o conteúdo com `agent-survival restore ../trabalho.ask`. A extração exige uma pasta nova. Guarde a senha separadamente.
+
+[Painel de projetos](https://slopesweb.github.io/agent-survival-kit/portfolio.html) · [Guia de transferência privada](GUIDE.md#optional-private-github-transfer)

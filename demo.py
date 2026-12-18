@@ -20,3 +20,16 @@ def render():
 
 if __name__ == "__main__":
     Path(__file__).with_name("docs").joinpath("recovery.html").write_text(render(), encoding="utf8")
+
+if __name__ == "__main__":
+    from survival import fleet_page
+    examples = [
+        ("Harbor", dict(branch="main", changes=0, status="MATCH", watch="Active or locked")),
+        ("Field Notes", dict(branch="fix/tax", changes=4, status="DRIFT", watch="Interrupted")),
+        ("Orchard", dict(branch="main", changes=2, status="No capture", watch="Stopped")),
+        ("Ledger", dict(branch="release", changes=3, status="MATCH", watch="Stopped")),
+        ("Beacon", dict(branch="fix/rounding", changes=1, status="DRIFT", watch="Stopped")),
+        ("Northwind", dict(branch="main", changes=0, status="MATCH", watch="Stopped")),
+    ]
+    Path(__file__).with_name("docs").joinpath("portfolio.html").write_text(
+        fleet_page(examples, sample=True), encoding="utf8")

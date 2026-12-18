@@ -13,3 +13,9 @@ Version 0.2 retains earlier notes and decisions in the worktree's Git metadata d
 ## Automatic monitoring
 
 Run only in trusted local repositories. Monitor captures can read large untracked files and inherit Git helpers. Hook input is parsed in memory. The adapter does not store event bodies. Use a trusted script path outside the worktree and inspect permissions before enabling hooks. Do not commit generated machine-specific configuration. Automatic records, the previous generation, temporary files and reports may retain sensitive notes. A full automatic dashboard includes multiple checkpoints. Keep reports outside web roots and shared directories. Do not rely on advisory locking on network filesystems.
+
+## Vault boundary
+
+The optional .ask format authenticates its format marker, fresh 16-byte salt and 12-byte nonce with AES-256-GCM. The key is derived with scrypt (N=131072, r=8, p=1). This format has not received an independent security audit. The passphrase, source and recovered bytes exist in process memory. Treat the host, local parent directories, Git configuration and installed executables as trusted. Never run against a tree controlled by another writer.
+
+Private sync exposes archive size, commit metadata, timing and the ciphertext digest. A visibility check cannot prevent a later visibility change. Git history can retain previous ciphertext indefinitely. The vault does not encrypt other reports or checkpoint history. Keep independent backups and practice restoration before relying on a vault.

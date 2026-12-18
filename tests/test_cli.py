@@ -26,7 +26,7 @@ class Worktree(unittest.TestCase):
 
     def cli(self, *args, code=0):
         result = subprocess.run([sys.executable, CLI, *args], cwd=self.root,
-                                text=True, capture_output=True)
+                                text=True, encoding="utf-8", capture_output=True)
         self.assertEqual(result.returncode, code, result.stderr + result.stdout)
         return result.stdout
 
@@ -264,7 +264,7 @@ class Worktree(unittest.TestCase):
 
     def test_demo(self):
         import demo
-        self.assertEqual((CLI.parent / "docs/recovery.html").read_text(), demo.render())
+        self.assertEqual((CLI.parent / "docs/recovery.html").read_text(encoding="utf-8"), demo.render())
         self.assertIn("FICTIONAL DATA", demo.render())
 
     @unittest.skipIf(sys.platform == "win32", "POSIX SIGKILL")

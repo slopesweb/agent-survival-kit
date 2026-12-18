@@ -1,5 +1,12 @@
 # Release notes
 
+## 0.4.0 — 2026-12-18
+
+- Add an optional encrypted vault, selective extraction and manual private GitHub transfer.
+- Detect interrupted monitors and support native Windows locks.
+- Add a multi-project HTML overview and a pip-installed launcher.
+- Exercise CLI clients against local response fixtures in CI.
+
 ## 0.3.0 — 2026-12-18
 
 - Monitor changes in the foreground or take one automatic checkpoint.

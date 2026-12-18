@@ -311,7 +311,7 @@ def pack(names):
     for raw in names:
         name = safe_name(Path(raw).as_posix())
         path = Path(name)
-        if (name not in changed or path.resolve() != Path.cwd() / path
+        if (name not in changed or path.resolve() != Path.cwd().resolve() / path
                 or path.is_symlink() or not path.is_file()):
             raise ValueError("Select changed regular files relative to the repository root")
         with path.open("rb") as handle:
@@ -718,6 +718,8 @@ def main():
 
 
 def entry():
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
     try:
         return main()
     except KeyboardInterrupt:
