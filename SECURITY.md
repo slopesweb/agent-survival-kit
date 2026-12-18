@@ -19,3 +19,7 @@ Run only in trusted local repositories. Monitor captures can read large untracke
 The optional .ask format authenticates its format marker, fresh 16-byte salt and 12-byte nonce with AES-256-GCM. The key is derived with scrypt (N=131072, r=8, p=1). This format has not received an independent security audit. The passphrase, source and recovered bytes exist in process memory. Treat the host, local parent directories, Git configuration and installed executables as trusted. Never run against a tree controlled by another writer.
 
 Private sync exposes archive size, commit metadata, timing and the ciphertext digest. A visibility check cannot prevent a later visibility change. Git history can retain previous ciphertext indefinitely. The vault does not encrypt other reports or checkpoint history. Keep independent backups and practice restoration before relying on a vault.
+
+## Desktop
+
+Choose trusted folders and repositories. Avoid sharing your screen while previewing backups. The comparison may display private source code. A folder outside the selected repository can still be synced by other software. Store archives in a private location, protect the passphrase separately and review disk consumption. Desktop does not silently enroll new paths, send vaults to GitHub or delete old archives. Anyone with access to the unlocked session or process memory may be able to access plaintext. Review installer scripts and Python dependencies before running them.

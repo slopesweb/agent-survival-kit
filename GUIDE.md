@@ -107,3 +107,7 @@ The upload checks the destination identity and visibility, verifies the passphra
 ### Multiple repositories
 
 Run `agent-survival portfolio ../alpha ../beta > ../overview.html` and open the local HTML file. Search by project or branch and filter for projects needing review. Each card compares the latest automatic checkpoint with one local checkout. Regenerate to refresh. Keep the report private. In Windows PowerShell 5 use `| Out-File -Encoding utf8 ../overview.html` for HTML output.
+
+## Desktop 0.5
+
+See [Desktop setup and first recovery drill](DESKTOP.md). Desktop Auto Vault and the CLI monitor have distinct roles. Only the vault stores file contents. Starting the GUI does not start the CLI monitor. The desktop Capture now action creates one automatic metadata checkpoint.

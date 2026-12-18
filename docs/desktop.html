@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recovery walkthrough · Agent Survival Desktop</title>
+<link rel="icon" href="logo.svg">
+<style>
+*{box-sizing:border-box}body{background:#04111c;color:#b7cfdd;font:16px/1.55 system-ui;margin:auto;max-width:1160px;padding:24px 5%}
+a{color:#45f1bf;text-underline-offset:4px}nav,footer,header,.actions{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}
+nav{padding-bottom:24px;border-bottom:1px solid #244056}strong{display:flex;align-items:center;gap:12px;color:white}
+h1,h2,h3{color:white;line-height:1.12;letter-spacing:-.04em}h1{font-size:clamp(36px,5vw,62px);margin:38px 0 16px}
+p{max-width:68ch}main{background:#091d2c;border-radius:20px;border:1px solid #294557;overflow:hidden;margin:32px 0}
+header,.actions{padding:20px 24px;background:#0c2637}small{font:600 12px monospace;letter-spacing:1px;color:#43efc4}
+aside,section{padding:24px;min-width:0}.desk{display:grid;grid-template-columns:32% 1fr}aside{border-right:1px solid #284353}
+button{background:#102d40;border:1px solid #37576e;color:white;padding:14px;border-radius:10px;font:600 15px system-ui;cursor:pointer;text-align:left}
+button:hover,button[aria-pressed=true]{border-color:#44e6b9;background:#123d41}aside button{display:block;width:100%;margin:14px 0}
+button span{display:block;font:13px monospace;color:#b4cdda;margin-top:6px}
+#recover{background:#41efbd;color:#051820}#recover:disabled{opacity:.6;cursor:default}
+pre{font:15px/1.85 monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#04131f;padding:18px 12px;border-radius:12px}
+del,ins{display:block;text-decoration:none}del{color:#ffac93;background:#3d2526}ins{color:#57f6ce;background:#0b372f}
+output{flex:1;min-width:200px}footer{font-size:14px;padding-bottom:32px}
+@media(max-width:690px){.desk{display:block}aside{border-right:0;border-bottom:1px solid #284353}section,aside{padding:16px}pre{font-size:13px}nav{font-size:14px}}
+</style>
+<nav><strong><img src="logo.svg" width="44" alt="">Agent Survival Kit</strong><a href="index.html">Back to overview</a></nav>
+<h1>Recover one file safely.</h1>
+<p>Imagine an interrupted edit removed rounding from an invoice. Select a backup and compare the result before extracting a copy. This simulation uses fictional files and never opens your computer’s folders.</p>
+<main><header><strong>Harbor / main</strong><small>DESKTOP 0.5 &nbsp; · &nbsp; SIMULATION</small></header>
+<div class="desk"><aside><small>BACKUP HISTORY</small>
+<button aria-pressed="true">09:48 · Today<span>invoice.py · 2 decimals</span></button>
+<button aria-pressed="false">09:36 · Today<span>invoice.py · 1 decimal</span></button>
+<button aria-pressed="false">09:14 · Today<span>invoice.py · whole units</span></button></aside>
+<section><small>RECOVERY WIZARD &nbsp; / &nbsp; TEXT DIFF</small><h2>src/invoice.py</h2>
+<pre>  def invoice_total(items):
+      total = sum(items)
+<del>−     return total</del><ins>+     return round(total, 2)</ins></pre>
+<p>Red shows the current line. Green shows the archived line. Your working file stays in place.</p></section></div>
+<div class="actions"><output aria-live="polite">Preview · 09:48 · 1 file selected</output><button id="recover">Simulate extraction →</button></div></main>
+<footer><a href="https://github.com/slopesweb/agent-survival-kit/releases/tag/v0.5.0">Get Desktop</a><a href="https://github.com/slopesweb/agent-survival-kit/blob/main/DESKTOP.md">Desktop guide</a><a href="https://extutil.com/">EXTUTIL ↗</a></footer>
+<script>
+const options=document.querySelectorAll('aside button'),result=document.querySelector('output'),action=document.querySelector('#recover');
+options.forEach((btn,i)=>btn.onclick=()=>{
+ options.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+ document.querySelector('ins').textContent='+     return round(total, '+(2-i)+')';
+ result.textContent='Preview · '+btn.textContent.slice(0,5)+' · 1 file selected';
+ action.disabled=false;
+});
+action.onclick=()=>{result.textContent='Simulation complete · recovered/src/invoice.py · Original unchanged';action.disabled=true};
+</script>
+</html>

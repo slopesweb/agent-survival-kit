@@ -36,3 +36,11 @@ Instale com `python -m pip install ".[vault]"` no clone do kit em um ambiente vi
 O backup criptografado é opcional e manual. Na raiz do projeto, use `agent-survival backup ../trabalho.ask arquivo.py` para salvar um arquivo alterado. Confira o conteúdo com `agent-survival restore ../trabalho.ask`. A extração exige uma pasta nova. Guarde a senha separadamente.
 
 [Painel de projetos](https://slopesweb.github.io/agent-survival-kit/portfolio.html) · [Guia de transferência privada](GUIDE.md#optional-private-github-transfer)
+
+## Agent Survival Desktop 0.5.0
+
+[Experimentar a recuperação](https://slopesweb.github.io/agent-survival-kit/desktop.html) · [Instaladores](https://github.com/slopesweb/agent-survival-kit/releases/tag/v0.5.0)
+
+Com Git e Python 3.12 instalados, execute `python install.py` no clone do kit. A instalação baixa as dependências em um ambiente isolado. Abra uma pasta Git confiável, escolha os arquivos alterados e ative o Auto Vault. A cada 30 segundos, o aplicativo verifica os caminhos autorizados. A senha precisa ser informada de novo após sair.
+
+O assistente compara os arquivos e extrai cópias em uma pasta nova. O histórico de checkpoints contém metadados. A restauração de conteúdo exige um arquivo criptografado criado anteriormente.

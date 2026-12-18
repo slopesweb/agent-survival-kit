@@ -7,9 +7,19 @@ Your AI session ends in the middle of a fix. A teammate edits the same file. Git
 
 Agent Survival Kit compares a local checkpoint with the current branch, commit, staging area and changed files. It prints **MATCH** or **DRIFT** and a handoff you can review before sharing with any coding assistant.
 
-**v0.4.0 · Python 3.10+ · Git · Offline core · Optional encrypted vault**
+**v0.5.0 · Python 3.10+ · Git · Offline core · Optional encrypted vault**
 
-## New in 0.4
+## Agent Survival Desktop
+
+[Try a simulated recovery](https://slopesweb.github.io/agent-survival-kit/desktop.html) · [Download the source installers](https://github.com/slopesweb/agent-survival-kit/releases/tag/v0.5.0) · [Desktop guide](DESKTOP.md)
+
+Open a trusted Git worktree. Review manual and automatic checkpoints in Time Machine. Enable Auto Vault for selected changed files, then use the recovery wizard to compare an encrypted backup with your worktree and extract a separate copy. Hide to a system tray where supported.
+
+From a trusted clone with Git and Python 3.12 available, run `python install.py`. The installer creates an isolated environment in your home directory. Desktop uses Qt and cryptography. The CLI remains available separately.
+
+**Checkpoints hold metadata. Auto Vault saves file contents only after you enable it for specific paths.** The 30-second poll may miss edits. Retain independent backups.
+
+## CLI and portfolio
 
 [Explore six fictional projects](https://slopesweb.github.io/agent-survival-kit/portfolio.html) · [Backup and restore guide](GUIDE.md#encrypted-backups)
 
@@ -21,7 +31,7 @@ agent-survival --version
 agent-survival portfolio ../project-one ../project-two > ../overview.html
 ```
 
-**Watch records metadata. Only an explicit backup saves file contents.** Use `backup` for selected uncommitted files, `restore` to preview them and `sync` for an optional encrypted transfer to a private GitHub repository. After an unexpected stop, inspect `recover --auto` before `watch --resume`.
+**Watch records metadata. Use an explicit backup or enable Auto Vault to save file contents.** Use `backup` for selected uncommitted files, `restore` to preview them and `sync` for an optional encrypted transfer to a private GitHub repository. After an unexpected stop, inspect `recover --auto` before `watch --resume`.
 
 ## Try it in a disposable clone
 

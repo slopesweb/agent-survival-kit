@@ -71,6 +71,8 @@ class Vault:
     def __init__(self, names, folder, password):
         self.root = Path.cwd().resolve()
         self.branch = kit.git("rev-parse", "--abbrev-ref", "HEAD")
+        if self.branch.strip() == b"HEAD":
+            raise ValueError("Choose a named branch for Auto Vault.")
         self.names = tuple(names)
         self.folder = Path(folder).resolve(strict=True)
         self.password = password

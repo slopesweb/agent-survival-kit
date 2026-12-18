@@ -1,5 +1,13 @@
 # Release notes
 
+## 0.5.0 — 2026-12-18
+
+- Launch a Qt desktop for Windows, Linux or macOS using a per-user source installer.
+- Discover local projects and inspect checkpoint history, Git drift and CLI monitor status.
+- Save approved working copies with session-only Auto Vault.
+- Compare text and extract selected files with a guided workflow.
+- Hide to the system tray when the environment advertises support.
+
 ## 0.4.0 — 2026-12-18
 
 - Add an optional encrypted vault, selective extraction and manual private GitHub transfer.

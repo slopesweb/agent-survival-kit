@@ -28,3 +28,7 @@ Time Machine contains metadata. File previews require an encrypted archive. UTF-
 Auto Vault runs while Desktop is open, including when explicitly hidden to a supported system tray. It does not start at login. Closing exits. Tray support depends on your desktop environment. The passphrase stays in process memory during the session. Stopping drops the app's reference without guaranteeing memory erasure. A pending write may complete. A changed branch stops the session. Archives accumulate until you manage storage yourself.
 
 To uninstall, quit and remove only the versioned installation folder after confirming it contains no user data. Keep your encrypted archives, passphrase and repository metadata separately. The application is MIT. PySide6 Essentials and Qt have separate license terms. See the installed packages and https://pypi.org/project/PySide6-Essentials/ for details.
+
+### Minimal Linux systems
+
+On Ubuntu, Qt may require libegl1, libgl1, libxkbcommon0, libxcb-cursor0 and libxkbcommon-x11-0. Ask your system administrator to supply any missing runtime libraries before launch. The per-user installer does not modify system packages. A graphical desktop session is required to use the app.

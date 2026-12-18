@@ -13,10 +13,10 @@
 <body>
 <nav><strong><img src="logo.svg" width="42" alt="">Agent Survival Kit</strong><a href="https://github.com/slopesweb/agent-survival-kit">GitHub ↗</a></nav>
 <main>
-<div><small>EXTUTIL &nbsp; / &nbsp; CLI v0.4.0</small>
+<div><small>EXTUTIL &nbsp; / &nbsp; DESKTOP v0.5.0</small>
 <h1>Session ended.<br><em>What changed?</em></h1>
-<p>Find interrupted sessions across projects. Compare Git checkpoints and recover selected files from an encrypted backup.</p>
-<div class="buttons"><a class="cta" href="portfolio.html">Explore six projects ↗</a><a href="#start">Get started ↓</a><a href="https://github.com/slopesweb/agent-survival-kit/blob/main/GUIDE.md">Read the guide</a></div>
+<p>Review your Git timeline, back up selected edits automatically and recover a copy without replacing your original files.</p>
+<div class="buttons"><a class="cta" href="desktop.html">Try file recovery ↗</a><a href="#desktop">Install Desktop ↓</a><a href="https://github.com/slopesweb/agent-survival-kit/blob/main/GUIDE.md">Read the guide</a></div>
 <small>OFFLINE &nbsp; / &nbsp; PYTHON + GIT &nbsp; / &nbsp; MIT</small></div>
 <article aria-label="Checkpoint simulation">
 <div class="bar">INTERACTIVE DEMO · SIMULATED <img src="logo.svg" alt=""></div>
@@ -32,7 +32,12 @@ $ python3 survival.py recover
 <div class="buttons"><button aria-pressed="true">Original</button><button aria-pressed="false">Edit file</button><button aria-pressed="false">Switch branch</button></div>
 </article>
 </main>
-<section><small>NEW IN 0.4 &nbsp; / &nbsp; PRIVATE BACKUPS</small>
+<section id="desktop"><small>DESKTOP &nbsp; / &nbsp; NEW IN 0.5</small>
+<h2>From an interrupted edit to a recovered copy</h2>
+<p>Open a trusted repository, select changed files and enable Auto Vault. While the app runs, it checks every 30 seconds. Compare a saved copy with the current file before extracting into a fresh folder.</p>
+<div class="buttons"><a class="cta" href="https://github.com/slopesweb/agent-survival-kit/releases/tag/v0.5.0">Get the installers ↗</a><a href="https://github.com/slopesweb/agent-survival-kit/blob/main/DESKTOP.md">Setup guide</a></div>
+<p>Windows, Linux and macOS · Source installers require Python, Git and an internet connection for setup. Desktop runs locally. System tray availability depends on your environment.</p></section>
+<section><small>CLI &nbsp; / &nbsp; PRIVATE BACKUPS</small>
 <h2>Choose exactly what to keep</h2>
 <p>Checkpoints remember Git state. The optional vault saves selected file contents before an interruption. Preview the archive, then extract only what you need into a new folder.</p>
 <pre>agent-survival backup ../work.ask src/invoice.py

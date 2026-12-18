@@ -221,11 +221,17 @@ class Desktop(QMainWindow):
         self.controls[2].setEnabled(bool(self.directory) and not self.vault)
 
     def choose(self):
+        if self.vault or self.future:
+            self.notice.setText("Stop Auto Vault before changing projects.")
+            return
         folder = QFileDialog.getExistingDirectory(self, "Open trusted Git worktree")
         if folder:
             self.open(folder)
 
     def discover(self):
+        if self.vault or self.future:
+            self.notice.setText("Stop Auto Vault before changing projects.")
+            return
         folder = QFileDialog.getExistingDirectory(self, "Scan up to three levels below this folder")
         if not folder:
             return
@@ -342,7 +348,7 @@ class Desktop(QMainWindow):
         try:
             self.vault = ws.Vault(selected(box), folder, password)
         except (OSError, ValueError, subprocess.SubprocessError):
-            self.notice.setText("Use a folder outside the project and at least 16 characters.")
+            self.notice.setText("Use a named branch, an external folder and at least 16 characters.")
             return
         self.enable()
         self.timer.start(30000)
